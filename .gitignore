@@ -1,0 +1,21 @@
+# OS / 编辑器
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+
+# 日志与临时文件
+*.log
+.tmptest/
+.tmpx/
+node_modules/
+__pycache__/
+*.pyc
+
+# 本地测试用浏览器 profile
+*-profile*/
+e2e-profile*/
+edge-profile*/
