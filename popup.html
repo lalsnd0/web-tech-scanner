@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>站点技术栈与敏感信息扫描器</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-logo">
+      <img class="brand-img" src="icons/icon128.png" width="34" height="34" alt="站点技术栈扫描">
+    </div>
+    <div>
+      <div class="brand-title">站点技术栈扫描</div>
+      <div class="brand-sub">风格指纹 · 被动只读</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="btnRescan" class="icon-btn" title="重新扫描当前页面">↻</button>
+    <button id="btnReload" class="icon-btn" title="重新加载页面并抓取完整响应头">⟳</button>
+  </div>
+</header>
+
+<section class="target-card">
+  <div class="target-head">
+    <div class="target-main">
+      <div id="domain" class="domain">正在读取当前标签页…</div>
+      <div id="pageTitle" class="page-title"></div>
+    </div>
+    <span id="hitBadge" class="hit-badge">--</span>
+  </div>
+  <div id="urlLine" class="url-line"></div>
+  <div id="archTags" class="arch-tags"></div>
+  <div id="metaLine" class="meta-line"></div>
+</section>
+
+<div id="notice" class="notice hidden"></div>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="overview">技术栈</button>
+  <button class="tab" data-tab="evidence">证据链</button>
+  <button class="tab" data-tab="headers">响应头</button>
+  <button class="tab" data-tab="secrets" title="Cookie 值 / 会话存储 / 令牌明文">会话凭证<span id="secretsTabCount" class="tab-badge hidden"></span></button>
+  <button class="tab" data-tab="sensitive">敏感信息<span id="sensitiveTabCount" class="tab-badge hidden"></span></button>
+  <button class="tab" data-tab="ai">AI 分析</button>
+  <button class="tab" data-tab="history">历史</button>
+</nav>
+
+<main class="content">
+  <div id="panel-overview" class="panel active"></div>
+  <div id="panel-evidence" class="panel"></div>
+  <div id="panel-headers" class="panel"></div>
+  <div id="panel-secrets" class="panel"></div>
+  <div id="panel-sensitive" class="panel"></div>
+  <div id="panel-ai" class="panel"></div>
+  <div id="panel-history" class="panel"></div>
+</main>
+
+<footer class="footer">
+  <span id="footerInfo">风格指纹 · 被动只读 · 会话/令牌/Cookie 值本地展示 · AI 仅发送脱敏报告</span>
+  <div class="footer-actions">
+    <button id="btnCopy" class="text-btn">复制报告</button>
+    <button id="btnDownload" class="text-btn">导出 JSON</button>
+  </div>
+</footer>
+
+<script src="technologies.js"></script>
+<script src="rules.js"></script>
+<script src="sensitive.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

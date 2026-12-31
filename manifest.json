@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "站点技术栈与敏感信息扫描器",
+  "version": "2.7.0",
+  "minimum_chrome_version": "102",
+  "description": "风格指纹技术识别：内置 242 项技术 / 25 个分类（含基础设施即服务 IaaS、浏览器指纹识别、用户界面 UI 框架、JavaScript 库、数据库、支付处理器、标签管理器、静态站点生成器等），支持响应头、Cookie、meta、HTML、脚本地址、页面 JS 全局变量（只读探测）与 CSS 选择器等多来源匹配、版本号提取及隐含/排除推断；按来源上下文与证据多样性加权置信度（正文提及降权、版本仅取可信来源），并行采集与页签懒渲染加快响应，适配 SPA 路由切换与慢加载页面；发现页面可能泄露的密钥凭据、个人信息、暴露面与内部信息，并推断每条发现可能对应的漏洞类型（含 CWE 编号、说明与关联发现）；在弹窗独立的「会话凭证」页签本地展示会话、令牌与 Cookie 的明文值。不发起额外探测请求，不修改页面。可选 AI 分析：由用户自行填写 API Key 并手动触发，仅发送脱敏后的扫描摘要。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "扫描当前站点技术栈与敏感信息（只读）",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "match_about_blank": false
+    }
+  ],
+  "permissions": ["webRequest", "activeTab", "scripting", "storage"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  }
+}
